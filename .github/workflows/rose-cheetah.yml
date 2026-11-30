@@ -36,7 +36,7 @@ jobs:
     env:
       ANTITHESIS_TENANT: rose-cheetah
       ANTITHESIS_REGISTRY: us-central1-docker.pkg.dev/molten-verve-216720/rose-pcheetah-repository
-      ANTITHESIS_API_KEY: ${{ secrets.ROSE_API_KEY }}
+      ANTITHESIS_API_KEY: ${{ secrets.ROSE_CHEETAH_API_KEY }}
       SNOUTY_CONTAINER_ENGINE: docker
 
     steps:
