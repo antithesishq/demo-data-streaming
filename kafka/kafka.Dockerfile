@@ -21,7 +21,13 @@ RUN mkdir -p /opt/antithesis/catalog/kafka \
        /opt/antithesis/catalog/kafka/ \
  && curl -fsSLo /opt/kafka/libs/antithesis-ffi-${ANTITHESIS_FFI_VERSION}.jar \
       https://repo1.maven.org/maven2/com/antithesis/ffi/${ANTITHESIS_FFI_VERSION}/ffi-${ANTITHESIS_FFI_VERSION}.jar \
- && ls /opt/antithesis/catalog/kafka/kafka_2.13-*.jar /opt/antithesis/catalog/kafka/kafka-server-[0-9]*.jar
-ENV CLASSPATH="/opt/antithesis/catalog/kafka/*"
+ && ls /opt/antithesis/catalog/kafka/kafka_2.13-*.jar /opt/antithesis/catalog/kafka/kafka-server-[0-9]*.jar \
+ && ls /opt/kafka/libs/slf4j-api-1.7.36.jar /opt/kafka/libs/log4j-slf4j-impl-2.25.4.jar
+# The injected dependencies include slf4j-api 2.x and slf4j-simple. Ahead of
+# Kafka's SLF4J 1.x API and its log4j binding, they replace log4j2: every
+# Kafka process then logs INFO to stderr and ignores Kafka's log4j2 config.
+# Put Kafka's own SLF4J API and binding first. The ls above fails the build
+# if a Kafka upgrade changes these versions.
+ENV CLASSPATH="/opt/kafka/libs/slf4j-api-1.7.36.jar:/opt/kafka/libs/log4j-slf4j-impl-2.25.4.jar:/opt/antithesis/catalog/kafka/*"
 
 CMD ["/etc/kafka/docker/run"]
